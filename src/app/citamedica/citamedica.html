@@ -1,0 +1,34 @@
+<h1>FORMULARIO DE CITA MEDICA</h1>
+<form (ngSubmit)="guardar()">
+    <label>Nombre</label>
+    <input [(ngModel)]="nombre"    name="nombre"  placeholder="Escriba su nombre">
+    <label>Apellido</label>
+    <input [(ngModel)]="apellido"   name="apellido"  placeholder="Escriba su apellido">
+    <label>Correo</label>
+    <input [(ngModel)]="correo"     name="correo"  placeholder="Escriba su correo">
+    <label>telefono</label>
+    <input [(ngModel)]="telefono"    name="telefono"  placeholder="Escriba su telefono">
+    <button type="submit">Guardar</button>
+    <button (click)="cancelar()">Cancelar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Correo</th>
+            <th>Telefono</th>
+        </tr>
+    </thead>    
+
+    <tbody>
+        <tr *ngFor="let i of ciLista">
+            <td>{{i.nombre}}</td>
+            <td>{{i.apellido}}</td>
+            <td>{{i.correo}}</td>
+            <td>{{i.telefono}}</td>
+        </tr>
+    </tbody>
+
+</table>

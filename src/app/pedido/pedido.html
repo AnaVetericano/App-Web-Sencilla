@@ -1,0 +1,35 @@
+<h1>FORMULARIO DE PEDIDO</h1>
+<form (ngSubmit)="guardar()">
+    <label>Cliente</label>
+    <input [(ngModel)]="cliente"      name="cliente"  placeholder="Escriba el cliente">
+    <label>Producto</label>
+    <input [(ngModel)]="producto"      name="producto"  placeholder="Escriba el producto">
+    <label>Cantidad</label>
+    <input [(ngModel)]="cantidad"      name="cantidad"  placeholder="Escriba la cantidad">
+    <label>Direccion de Entrega</label>
+    <input [(ngModel)]="direccione"      name="direccione"  placeholder="Escriba la direccion de entrega">
+    <button type="submit">Guardar</button>
+    <button (click)="cancelar()">Cancelar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Direccione</th>
+        </tr>
+    </thead>    
+
+    <tbody>
+        <tr *ngFor="let i of pedLista">
+            <td>{{i.cliente}}</td>
+            <td>{{i.producto}}</td>
+            <td>{{i.cantidad}}</td>
+            <td>{{i.direccione}}</td>
+        </tr>
+    </tbody>
+
+</table>
+

@@ -1,0 +1,35 @@
+<h1>FORMULARIO DE CONTACTO</h1>
+<form (ngSubmit)="guardar()">
+    <label>Nombre</label>
+    <input [(ngModel)]="nombre"      name="nombre"  placeholder="Escriba su nombre">
+    <label>Correo</label>
+    <input [(ngModel)]="correo"      name="correo"  placeholder="Escriba su correo">
+    <label>Asunto</label>
+    <input [(ngModel)]="asunto"      name="asunto"  placeholder="Escriba el asunto">
+    <label>Mensaje</label>
+    <input [(ngModel)]="mensaje"      name="mensaje"  placeholder="Escriba su mensaje">
+    <button type="submit">Guardar</button>
+    <button (click)="cancelar()">Cancelar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Asunto</th>
+            <th>Mensaje</th>
+        </tr>
+    </thead>    
+
+    <tbody>
+        <tr *ngFor="let i of conLista">
+            <td>{{i.nombre}}</td>
+            <td>{{i.correo}}</td>
+            <td>{{i.asunto}}</td>
+            <td>{{i.mensaje}}</td>
+        </tr>
+    </tbody>
+
+</table>
+

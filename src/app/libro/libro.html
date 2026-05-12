@@ -1,0 +1,34 @@
+<h1>FORMULARIO DE LIBRO</h1>
+<form (ngSubmit)="guardar()">
+    <label>Titulo</label>
+    <input [(ngModel)]="titulo"      name="titulo"  placeholder="Escriba el titulo">
+    <label>Autor</label>
+    <input [(ngModel)]="autor"      name="autor"  placeholder="Escriba el autor">
+    <label>Año</label>
+    <input [(ngModel)]="ano"      name="ano"  placeholder="Escriba el año">
+    <label>Editorial</label>
+    <input [(ngModel)]="editorial"      name="editorial"  placeholder="Escriba la editorial">
+    <button type="submit">Guardar</button>
+    <button (click)="cancelar()">Cancelar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Titulo</th>
+            <th>Autor</th>
+            <th>Año</th>
+            <th>Editorial</th>
+        </tr>
+    </thead>    
+
+    <tbody>
+        <tr *ngFor="let i of libLista">
+            <td>{{i.titulo}}</td>
+            <td>{{i.autor}}</td>
+            <td>{{i.ano}}</td>
+            <td>{{i.editorial}}</td>
+        </tr>
+    </tbody>
+
+</table>
